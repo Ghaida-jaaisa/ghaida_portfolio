@@ -195,7 +195,7 @@ projects: [
     featured: true,
     githubUrl: "https://github.com/Ghaida-jaaisa/Prayer-Times-Web-App",
     demoUrl: "https://ghaida-jaaisa.github.io/Prayer-Times-Web-App/",
-    image: "images/projects/prayertimes.png"
+    image: "images/projects/prayertimes.jpeg"
   },
   {
     number: "14",
@@ -274,7 +274,7 @@ projects: [
   featured: true,
   githubUrl: "https://github.com/skill-swap-platform/skill-swap",
   demoUrl: "https://skill-swap-ldp3.onrender.com/",
-  image: "images/projects/skill-swap.png",
+  image: "images/projects/skillswap.jpeg",
 }
   
 ],

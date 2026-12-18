@@ -198,3 +198,232 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Entrance states apply only when JS can reveal them and motion is allowed. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal:not([data-inview]) {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  .reveal[data-variant='fade']:not([data-inview]) {
+    transform: none;
+  }
+
+  .reveal[data-inview] {
+    animation: reveal-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal[data-variant='fade'][data-inview] {
+    animation-name: reveal-fade;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes line-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(28px, 18px, 0) scale(1.08);
+  }
+}
+
+@keyframes float-soft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes cue-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero-line > span,
+.hero-line > em {
+  display: block;
+  animation: hero-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-fade {
+  animation: hero-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-line-grow {
+  transform-origin: left center;
+  animation: line-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.hero-orb-a {
+  top: -14%;
+  right: -8%;
+  width: min(48vw, 580px);
+  height: min(48vw, 580px);
+  background: radial-gradient(circle, rgb(152 126 41 / 0.2), transparent 68%);
+  animation: orb-drift 22s ease-in-out infinite alternate;
+}
+
+.hero-orb-b {
+  bottom: 4%;
+  left: -14%;
+  width: min(36vw, 440px);
+  height: min(36vw, 440px);
+  background: radial-gradient(circle, rgb(106 73 81 / 0.14), transparent 70%);
+  animation: orb-drift 28s ease-in-out infinite alternate-reverse;
+}
+
+.float-soft {
+  animation: float-soft 8s ease-in-out infinite alternate;
+}
+
+.explore-cue {
+  animation: cue-float 2.8s ease-in-out infinite alternate;
+}
+
+.menu-in {
+  animation: menu-in 0.35s ease both;
+}
+
+.menu-link {
+  animation: reveal-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-media {
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.7s ease;
+  }
+
+  .group:hover .project-media {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.5);
+  }
+
+  .project-media img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .project-media img {
+    transform: scale(1.03);
+  }
+
+  .project-title {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .project-title {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-line > span,
+  .hero-line > em,
+  .hero-fade,
+  .hero-line-grow,
+  .hero-orb,
+  .float-soft,
+  .explore-cue,
+  .menu-in,
+  .menu-link {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

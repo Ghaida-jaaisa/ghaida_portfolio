@@ -4,7 +4,9 @@
 import Image from 'next/image'
 import { useId, useState } from 'react'
 import type { Education, PathCategory, PathEntry } from '@/lib/portfolio/types'
+import { useReveal } from '@/hooks/use-in-view'
 import { cn } from '@/lib/utils'
+import { Reveal } from './reveal'
 import { SectionLabel, SectionTitle } from './primitives'
 
 type Filter = 'all' | PathCategory
@@ -95,14 +97,16 @@ export function PathSection({ entries, education }: PathSectionProps) {
       />
 
       <div className="grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
-        <SectionLabel
-          index="02"
-          className="font-semibold text-[#6A4951]"
-        >
-          My path
-        </SectionLabel>
+        <Reveal>
+          <SectionLabel
+            index="02"
+            className="font-semibold text-[#6A4951]"
+          >
+            My path
+          </SectionLabel>
+        </Reveal>
 
-        <div>
+        <Reveal delay={100}>
           <SectionTitle
             lines={['My']}
             emphasis="path."
@@ -114,10 +118,11 @@ export function PathSection({ entries, education }: PathSectionProps) {
             Different places. Different problems. One continuous process of
             learning.
           </p>
-        </div>
+        </Reveal>
       </div>
 
       <div className="mt-20 md:mt-28">
+        <Reveal variant="fade">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div
             role="group"
@@ -181,6 +186,7 @@ export function PathSection({ entries, education }: PathSectionProps) {
             </select>
           </label>
         </div>
+        </Reveal>
 
         {/* Replay the entrance animation when the filter or sort changes. */}
         <div key={`${filter}-${sortOrder}`}>
@@ -189,9 +195,9 @@ export function PathSection({ entries, education }: PathSectionProps) {
               key={group.value}
               className="mt-14 md:mt-20"
             >
+              <Reveal delay={Math.min(groupIndex * 90, 180)}>
               <h3
-                className="flex items-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6A4951] animate-in fade-in [animation-fill-mode:both] motion-reduce:animate-none"
-                style={{ animationDelay: `${groupIndex * 120}ms` }}
+                className="flex items-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-[#6A4951]"
               >
                 <span
                   aria-hidden
@@ -199,6 +205,7 @@ export function PathSection({ entries, education }: PathSectionProps) {
                 />
                 {group.plural}
               </h3>
+              </Reveal>
 
               <ul className="mt-4 border-t border-[#574830]/25">
                 {group.entries.map((entry, index) => (
@@ -213,7 +220,7 @@ export function PathSection({ entries, education }: PathSectionProps) {
                         current === entry.id ? null : entry.id,
                       )
                     }
-                    delay={groupIndex * 120 + index * 60}
+                    delay={Math.min(groupIndex * 100 + index * 45, 240)}
                   />
                 ))}
               </ul>
@@ -222,7 +229,9 @@ export function PathSection({ entries, education }: PathSectionProps) {
         </div>
       </div>
 
-      <EducationBlock education={education} />
+      <Reveal className="mt-28 md:mt-40">
+        <EducationBlock education={education} />
+      </Reveal>
     </section>
   )
 }
@@ -247,11 +256,14 @@ function PathRow({
   const id = useId()
   const buttonId = `${id}-button`
   const panelId = `${id}-panel`
+  const { ref, inView, style } = useReveal<HTMLLIElement>(delay)
 
   return (
     <li
-      className="group relative border-b border-[#574830]/25 animate-in fade-in slide-in-from-bottom-3 duration-500 [animation-fill-mode:both] motion-reduce:animate-none"
-      style={{ animationDelay: `${delay}ms` }}
+      ref={ref}
+      data-inview={inView ? '' : undefined}
+      style={style}
+      className="reveal group relative border-b border-[#574830]/25"
     >
       <button
         id={buttonId}
@@ -405,7 +417,7 @@ function PathRow({
 
 function EducationBlock({ education }: { education: Education }) {
   return (
-    <div className="mt-28 md:mt-40">
+    <div>
       <p className="flex items-center gap-4 font-sans text-[11px] uppercase tracking-[0.25em] text-[#6A4951]">
         <span aria-hidden className="h-px w-12 bg-[#987E29]" />
         And underneath all of this

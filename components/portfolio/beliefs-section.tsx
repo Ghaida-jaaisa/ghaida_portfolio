@@ -1,3 +1,4 @@
+import { Reveal } from "./reveal"
 import { SectionLabel } from "./primitives"
 
 type BeliefsSectionProps = {
@@ -22,7 +23,7 @@ export function BeliefsSection({ quotes }: BeliefsSectionProps) {
       className="beliefs-section relative isolate overflow-hidden border-y border-[#574830]/20 bg-[#F0E9DC] px-6 py-24 text-[#574830] md:py-32"
     >
       
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <Reveal className="relative z-10 mx-auto max-w-6xl">
       <SectionLabel index="06" className="mb-10 font-sans text-xs uppercase tracking-[0.2em] text-[#6A4951]">A few things I believe in</SectionLabel>
 
 
@@ -36,7 +37,7 @@ export function BeliefsSection({ quotes }: BeliefsSectionProps) {
         <p className="mt-5 max-w-sm font-sans text-sm leading-relaxed text-[#574830]/75">
           Little reminders of the things that matter to me.
         </p>
-      </div>
+      </Reveal>
 
       <div className="beliefs-stage relative mx-auto mt-10 h-[470px] max-w-6xl md:mt-4 md:h-[540px]">
         {quotes.map((quote, index) => (

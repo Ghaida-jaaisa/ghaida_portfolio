@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Tool } from "@/lib/portfolio/types";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./reveal";
 import { SectionLabel, SectionTitle } from "./primitives";
 
 
@@ -40,13 +41,15 @@ export function ToolboxSection({
         My toolbox
       </SectionLabel>
       <div className="grid gap-12 md:grid-cols-[1fr_1.2fr]">
-        <SectionTitle
-          lines={["Tools for"]}
-          emphasis="thinking."
-          className="text-4xl leading-[0.9] md:text-9xl"
-          emphasisClassName="text-[#6A4951]"
-        />
-        <div>
+        <Reveal>
+          <SectionTitle
+            lines={["Tools for"]}
+            emphasis="thinking."
+            className="text-4xl leading-[0.9] md:text-9xl"
+            emphasisClassName="text-[#6A4951]"
+          />
+        </Reveal>
+        <Reveal variant="fade" delay={100}>
           <div className="flex flex-wrap gap-2">
             {tools.map((tool) => (
               <button
@@ -54,7 +57,7 @@ export function ToolboxSection({
                 onClick={() => setSelected(tool.name)}
                 aria-pressed={selected === tool.name}
                 className={cn(
-                  "border px-4 py-3 font-sans text-xs uppercase tracking-[0.15em] transition-colors",
+                  "border px-4 py-3 font-sans text-xs uppercase tracking-[0.15em] transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98]",
                   selected === tool.name
                     ? "border-[#434F03] bg-[#434F03] text-[#F0E8CD]"
                     : "border-[#574830]/30 hover:border-[#987E29]",
@@ -67,16 +70,17 @@ export function ToolboxSection({
           <div className="mt-10 overflow-hidden border-t border-[#574830]/25 pt-6 space-y-6">
               {/* Right to Left */}
               <div className="overflow-hidden">
-                <div className="flex w-max animate-[marquee_25s_linear_infinite] hover:[animation-play-state:paused]">
+                <div className="flex w-max animate-[marquee_25s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
                   {[...extraTechs, ...extraTechs].map((tech, index) => (
                     <div
                       key={`rtl-${tech.name}-${index}`}
+                      aria-hidden={index >= extraTechs.length ? true : undefined}
                       className="group flex shrink-0 items-center gap-3 px-6"
                     >
                       <img
                         src={`/images/tech-stack/${tech.path}`}
                         alt={tech.name}
-                        className="h-[30px] w-[30px] object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                        className="h-[30px] w-[30px] object-contain grayscale transition-[filter,transform] duration-300 group-hover:scale-105 group-hover:grayscale-0"
                       />
                       <span className="font-sans text-xs uppercase tracking-wider text-[#574830]/70">
                         {tech.name}
@@ -88,16 +92,17 @@ export function ToolboxSection({
 
               {/* Left to Right */}
               <div className="overflow-hidden">
-                <div className="flex w-max animate-[marquee-reverse_25s_linear_infinite] hover:[animation-play-state:paused]">
+                <div className="flex w-max animate-[marquee-reverse_25s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
                   {[...extraTechs, ...extraTechs].map((tech, index) => (
                     <div
                       key={`ltr-${tech.name}-${index}`}
+                      aria-hidden={index >= extraTechs.length ? true : undefined}
                       className="group flex shrink-0 items-center gap-3 px-6"
                     >
                       <img
                         src={`/images/tech-stack/${tech.path}`}
                         alt={tech.name}
-                        className="h-[30px] w-[30px] object-contain grayscale transition-all duration-300 group-hover:grayscale-0"
+                        className="h-[30px] w-[30px] object-contain grayscale transition-[filter,transform] duration-300 group-hover:scale-105 group-hover:grayscale-0"
                       />
                       <span className="font-sans text-xs uppercase tracking-wider text-[#574830]/70">
                         {tech.name}
@@ -107,7 +112,7 @@ export function ToolboxSection({
                 </div>
               </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

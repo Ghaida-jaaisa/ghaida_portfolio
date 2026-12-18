@@ -1,4 +1,5 @@
 
+import { Reveal } from './reveal'
 import { SectionLabel, SectionTitle } from './primitives'
 
 const qualities = [
@@ -27,7 +28,7 @@ export function MindsetSection() {
       className="border-y border-[#574830]/25 px-6 py-24 md:px-12 md:py-32"
     >
       <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20">
-        <div>
+        <Reveal>
           <SectionLabel index="01" className="mb-5 text-[#6A4951]">
             What Defines Me
           </SectionLabel>
@@ -49,13 +50,13 @@ export function MindsetSection() {
           <p className="mt-8 font-serif text-lg italic text-[#6A4951]">
             Always learning. Always moving forward.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col">
+        <Reveal delay={120} className="flex flex-col">
           {qualities.map((quality) => (
             <article
               key={quality.number}
-              className="group grid grid-cols-[48px_1fr] gap-4 border-t border-[#574830]/25 py-7 transition-colors"
+              className="group grid grid-cols-[48px_1fr] gap-4 border-t border-[#574830]/25 py-7 transition-colors duration-300 hover:border-[#987E29]/50"
             >
               <span className="pt-1 font-mono text-sm text-[#6A4951]/70">
                 {quality.number}
@@ -72,7 +73,7 @@ export function MindsetSection() {
               </div>
             </article>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )

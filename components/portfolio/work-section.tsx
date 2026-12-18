@@ -28,7 +28,10 @@ export function WorkSection({ projects, categories }: WorkSectionProps) {
       className="bg-[#434F03] px-6 py-28 text-[#F0E8CD] md:px-12 md:py-40"
     >
       <Reveal>
-        <div id="projects" className="mb-10 flex items-end justify-between border-b border-[#F0E8CD]/25 pb-5">
+        <div
+          id="projects"
+          className="mb-10 flex items-end justify-between border-b border-[#F0E8CD]/25 pb-5"
+        >
           <SectionLabel index="03" className="text-[#987E29]">
             Selected work
           </SectionLabel>
@@ -82,11 +85,11 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
     >
       {/* Project Image */}
       <div className="project-media">
-        <div className="overflow-hidden">
+        <div className="flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-lg bg-[#F0E8CD]/5">
           <img
             src={project.image}
             alt={project.title}
-            className="aspect-[16/9] w-full object-cover"
+            className="h-full w-full object-contain"
           />
         </div>
       </div>

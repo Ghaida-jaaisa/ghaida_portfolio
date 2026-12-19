@@ -86,9 +86,9 @@ projects: [
     stack: "Oracle APEX · SQL · PL/SQL",
     tone: "bg-[#574830]",
     category: "Full-Stack",
-    featured: true,
+    featured: false,
     githubUrl: "",
-    demoUrl: "https://apex.oracle.com/pls/apex/r/database_programing_project/pharmacy-management-system/",
+    demoUrl: "https://oracleapex.com/ords/r/database_programing_project/pharmacy-management-system/",
     image: "images/projects/healthplus.png"
   },
   {
@@ -139,6 +139,7 @@ projects: [
     stack: "React · REST API · JavaScript",
     tone: "bg-[#434F03]",
     category: "Web",
+    featured: true,
     githubUrl: "https://github.com/Ghaida-jaaisa/github-profile-viewer-react",
     demoUrl: "https://github-profile-viewer-react1.netlify.app/",
     image: "images/projects/github-profile-viewer-react.png"
